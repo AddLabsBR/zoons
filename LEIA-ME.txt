@@ -1,0 +1,15 @@
+PACOTE DO 1 DE DEZEMBRO (Netlify, repositório AddLabsBR/zoons)
+
+Suba TUDO em UM único commit/deploy (para gastar só 1 deploy):
+  index.html      -> substitui o atual (390 KB, antes 804 KB)
+  img/            -> pasta nova (hero, banner e textura, antes embutidos no HTML)
+  _headers        -> cache longo para imagens
+  sitemap.xml, robots.txt, llms.txt -> novos (SEO)
+  og-image.jpg    -> prévia ao compartilhar
+  admin.html      -> versão nova do painel
+
+ANTES do deploy (pode ser hoje): publicar firestore.rules em Firebase > Firestore > Regras.
+Depois do deploy: Google Search Console > Sitemaps > enviar https://zoons.com.br/sitemap.xml
+Se robots.txt/sitemap.xml já existirem no repositório, substitua pelos novos.
+Novidades: logo da empresa no cadastro/perfil/cartões, fotos otimizadas (WebP/AVIF),
+scripts sem bloquear a página, Schema.org, canonical zoons.com.br, Instagram no rodapé.

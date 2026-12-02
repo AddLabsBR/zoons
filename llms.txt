@@ -1,0 +1,18 @@
+# Zoons
+
+> Zoons (zoons.com.br) é um diretório gratuito de empresas e profissionais do Brasil. O cliente busca por categoria e cidade, vê avaliações e chama a empresa direto no WhatsApp, sem comissão.
+
+## Para quem busca
+- Busca por categoria (automóveis, beleza, casa e obra, pets, saúde, serviços e mais) e por localização.
+- Avaliações de clientes e contato direto no WhatsApp.
+
+## Para empresas
+- Cadastro gratuito, com até 3 anúncios grátis e fotos do trabalho.
+- Sem comissão sobre os serviços.
+
+## Páginas
+- [Início](https://zoons.com.br/)
+- [Termos de Uso](https://zoons.com.br/termos-de-uso.html)
+- [Política de Privacidade](https://zoons.com.br/politica-privacidade.html)
+
+Instagram: https://www.instagram.com/zoons.br
