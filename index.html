@@ -30,11 +30,53 @@
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com">
-<link rel="preload" as="image" href="/img/hero-m.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/hero.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero-foto-m.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero-foto.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin>
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin>
 <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin>
+<script id="zoons-prefetch">
+/* Pré-carregamento da primeira página de empresas via REST do Firestore, em paralelo com o download do SDK.
+   Se qualquer coisa falhar, o site segue pelo caminho normal (SDK). Mantenha projectId/apiKey iguais ao firebaseConfig. */
+(function(){
+  try{
+    var PID='achou-plus', KEY='AIzaSyCL47mY9G1aHQRsHg76nwYzbvAgej3m6EI';
+    var URL='https://firestore.googleapis.com/v1/projects/'+PID+'/databases/(default)/documents:runQuery?key='+KEY;
+    function filtro(c,t,v){var val={};val[t]=v;return {fieldFilter:{field:{fieldPath:c},op:'EQUAL',value:val}};}
+    function dec(v){
+      if(!v) return null;
+      if('stringValue' in v) return v.stringValue;
+      if('integerValue' in v) return parseInt(v.integerValue,10);
+      if('doubleValue' in v) return Number(v.doubleValue);
+      if('booleanValue' in v) return v.booleanValue;
+      if('nullValue' in v) return null;
+      if('timestampValue' in v){var d=new Date(v.timestampValue);return {seconds:Math.floor(d/1000),toDate:function(){return d;},toMillis:function(){return +d;}};}
+      if('arrayValue' in v) return (v.arrayValue.values||[]).map(dec);
+      if('mapValue' in v){var o={},fs=v.mapValue.fields||{};for(var k in fs)o[k]=dec(fs[k]);return o;}
+      if('geoPointValue' in v) return {latitude:v.geoPointValue.latitude||0,longitude:v.geoPointValue.longitude||0};
+      return null;
+    }
+    function consulta(filtros,limite){
+      var body={structuredQuery:{from:[{collectionId:'empresas'}],where:filtros.length>1?{compositeFilter:{op:'AND',filters:filtros}}:filtros[0],limit:limite}};
+      return fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(arr){
+          return arr.filter(function(x){return x.document;}).map(function(x){
+            var o={id:x.document.name.split('/').pop()},fs=x.document.fields||{};
+            for(var k in fs)o[k]=dec(fs[k]);
+            return o;
+          });
+        });
+    }
+    var LIM_NORMAIS=61;
+    window.__zoonsInicial=Promise.all([
+      consulta([filtro('status','stringValue','aprovado'),filtro('destaque','booleanValue',true)],21),
+      consulta([filtro('status','stringValue','aprovado')],LIM_NORMAIS)
+    ]).then(function(r){return {destaque:r[0],normais:r[1],limiteNormais:LIM_NORMAIS};})
+      .catch(function(){return null;});
+  }catch(e){ window.__zoonsInicial=null; }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1499,12 +1541,36 @@ html{overflow-x:hidden}
 .modal-overlay{left:0;right:0;width:auto;max-width:100%}
 </style>
 <style id="hero-nova-imagem">
-/* Hero: nova imagem (Brasil conectado) no lugar da foto antiga, mesmas dimensões do hero */
-:root{--hero-new:url(/img/hero.webp)}
-@media(max-width:900px){:root{--hero-new:url(/img/hero-m.webp)}}
-html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,21,.74) 0%,rgba(6,28,21,.52) 28%,rgba(6,28,21,.14) 50%,rgba(6,28,21,0) 64%),linear-gradient(180deg,rgba(6,28,21,.42) 0%,rgba(6,28,21,0) 24%),var(--hero-new)!important;background-size:100% 100%,100% 100%,cover!important;background-position:center,center,center 38%!important;background-repeat:no-repeat!important;background-color:#0B3327!important;filter:none!important}
-@media(min-width:1500px){html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,21,.82) 0%,rgba(6,28,21,.66) 26%,rgba(6,28,21,.34) 44%,rgba(6,28,21,.08) 58%,rgba(6,28,21,0) 68%),linear-gradient(180deg,rgba(6,28,21,.42) 0%,rgba(6,28,21,0) 24%),var(--hero-new)!important}}
-@media(max-width:900px){html body .hero.hero .hero-bg{background-image:linear-gradient(180deg,rgba(6,28,21,.40) 0%,rgba(6,28,21,0) 28%),var(--hero-new)!important;background-size:100% 100%,cover!important;background-position:center,50% 50%!important}}
+/* Hero: foto real (cliente + profissional). Desktop: foto em largura total com véu verde translúcido à esquerda (texto branco legível).
+   Celular: foto recortada no topo e texto abaixo. */
+:root{--hero-new:url(/img/hero-foto.webp)}
+@media(max-width:900px){:root{--hero-new:url(/img/hero-foto-m.webp)}}
+@media(min-width:901px){
+  :root{--hh:clamp(560px,47vw,660px)}
+  html body .hero.hero{background:#0B3327!important;height:var(--hh)!important;min-height:var(--hh)!important}
+  html body .hero.hero .hero-bg{inset:0!important;background-color:#0B3327!important;
+    background-image:linear-gradient(180deg,rgba(5,26,20,.62) 0%,rgba(5,26,20,.14) 14%,rgba(5,26,20,0) 26%),
+      linear-gradient(90deg,rgba(6,38,30,.72) 0%,rgba(6,38,30,.56) 26%,rgba(6,38,30,.26) 44%,rgba(6,38,30,.06) 58%,rgba(6,38,30,0) 66%),var(--hero-new)!important;
+    background-size:100% 100%,100% 100%,cover!important;background-position:center,center,right center!important;background-repeat:no-repeat!important;
+    -webkit-mask-image:none!important;mask-image:none!important;filter:none!important}
+  html body .intro .hero-copy{max-width:440px!important}
+  html body .intro .hero-copy h1{font-size:clamp(40px,4.3vw,60px)!important}
+  html body .intro .hero-copy>p.hero-sub{max-width:400px!important;font-size:clamp(15.5px,1.35vw,18px)!important;line-height:1.5!important;margin:14px 0 0!important}
+  html body .intro .quick{max-width:440px!important}
+}
+@media(min-width:901px) and (max-width:1100px){
+  html body .intro .hero-copy{max-width:310px!important}
+  html body .intro .hero-copy h1{font-size:36px!important}
+  html body .intro .hero-copy>p.hero-sub{max-width:300px!important}
+}
+@media(max-width:900px){
+  html body .hero.hero .hero-bg{background-image:linear-gradient(180deg,rgba(5,26,20,.6) 0%,rgba(5,26,20,.12) 22%,rgba(5,26,20,0) 34%),var(--hero-new)!important;
+    background-size:100% 100%,cover!important;background-position:center,50% 38%!important;background-color:#0B3327!important}
+  html body .intro .hero-copy>p.hero-sub{margin:12px 0 0!important;font-size:15.5px!important;line-height:1.45!important;color:#49616A!important}
+}
+@media(min-width:521px) and (max-width:900px){
+  html body .hero.hero .hero-bg{background-position:center,50% 20%!important}
+}
 </style>
 <style id="botoes-transparentes-mobile">
 /* Botões Entrar / Cadastrar empresa no celular: vidro bem transparente, combinando com o céu do hero */
@@ -1516,6 +1582,18 @@ html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,2
  html body #siteHeader#siteHeader#siteHeader#siteHeader .header-buttons .btn-login::after,
  html body #siteHeader#siteHeader#siteHeader#siteHeader .header-buttons .btn-register::after{opacity:.3!important}
 }
+</style>
+<style id="esqueleto-carga">
+/* Esqueleto de carregamento: cartões "fantasma" em vez do texto CARREGANDO... */
+.business.sk{pointer-events:none;min-height:262px}
+.business.sk:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.sk-b{display:block;border-radius:10px;background:linear-gradient(90deg,#DFE9E4 0%,#F0F5F2 45%,#DFE9E4 90%);background-size:220% 100%;animation:skshine 1.3s ease-in-out infinite}
+.sk-cover{height:92px;border-radius:14px;margin-bottom:18px}
+.sk-line{height:13px;margin:0 0 11px}
+.sk-btns{display:flex;gap:10px;margin-top:20px}
+.sk-btns span{height:38px;flex:1;border-radius:999px}
+@keyframes skshine{0%{background-position:120% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.sk-b{animation:none}}
 </style>
 </head>
 
@@ -1576,6 +1654,7 @@ html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,2
         <div class="hero-copy">
 
             <h1><span class="h1-a">O profissional certo,</span><span class="h1-b"><mark>perto</mark> de você.</span></h1>
+            <p class="hero-sub">Empresas e profissionais de todo o Brasil, a um toque no WhatsApp.</p>
 
             <button type="button" class="geo-btn" id="locationPill" onclick="requestLocation()" aria-live="polite">
                 <span class="geo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
@@ -1682,7 +1761,7 @@ html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,2
     <div class="section-title" id="resultsTop" style="margin-top:clamp(36px,7vw,52px);">
         <h2>Profissionais disponíveis</h2>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-            <span class="eyebrow" id="resultsLabel">CARREGANDO...</span>
+            <span class="eyebrow" id="resultsLabel">EMPRESAS</span>
             <div class="view-toggle">
                 <button class="active" id="btnViewList" onclick="switchView('list')">Lista</button>
                 <button id="btnViewMap" onclick="switchView('map')">Mapa</button>
@@ -1692,7 +1771,7 @@ html body .hero.hero .hero-bg{background-image:linear-gradient(90deg,rgba(6,28,2
     </div>
 
     <div class="results" id="results">
-        <div class="no-results" id="loadingState">CARREGANDO EMPRESAS...</div>
+        <div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div>
     </div>
 
     <div id="mapView">
@@ -1985,6 +2064,38 @@ function quickCat(c){var el=document.querySelector('.category[data-cat="'+c+'"]'
 </template>
 
 
+<script id="zoons-contadores">
+/* Contadores das categorias: mostra o último valor salvo na hora, busca só o que falta (ou tudo, se o cache venceu).
+   Roda antes do SDK do Firebase (usa só fetch). Guarda no localStorage por 10 min. */
+(function(){
+  try{
+    var PID='achou-plus', KEY='AIzaSyCL47mY9G1aHQRsHg76nwYzbvAgej3m6EI', CHAVE='achou_contagem', TTL=10*60*1000;
+    var els=[].slice.call(document.querySelectorAll('[data-count-for]'));
+    if(!els.length) return;
+    function texto(n){return n===0?'nenhuma ainda':(n+(n===1?' empresa':' empresas'));}
+    function lerCache(){var c=null;try{c=JSON.parse(localStorage.getItem(CHAVE)||'null');}catch(e){} return (c&&c.dados)?c:null;}
+    function contar(cat){
+      var url='https://firestore.googleapis.com/v1/projects/'+PID+'/databases/(default)/documents:runAggregationQuery?key='+KEY;
+      function f(c,v){return {fieldFilter:{field:{fieldPath:c},op:'EQUAL',value:{stringValue:v}}};}
+      var corpo={structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'empresas'}],where:{compositeFilter:{op:'AND',filters:[f('status','aprovado'),f('categoria',cat)]}}},aggregations:[{alias:'n',count:{}}]}};
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+        .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+        .then(function(j){var v=j&&j[0]&&j[0].result&&j[0].result.aggregateFields&&j[0].result.aggregateFields.n;return v?parseInt(v.integerValue||0,10):0;});
+    }
+    function pintar(cat,n){els.forEach(function(el){if(el.dataset.countFor===cat)el.textContent=texto(n);});}
+    var cache=lerCache(), fresco=!!(cache&&Date.now()-cache.t<TTL);
+    var dados={};
+    if(cache){ for(var k in cache.dados){ if(typeof cache.dados[k]==='number'){ pintar(k,cache.dados[k]); if(fresco)dados[k]=cache.dados[k]; } } }
+    var cats=[]; els.forEach(function(el){var c=el.dataset.countFor; if(cats.indexOf(c)<0&&typeof dados[c]!=='number')cats.push(c);});
+    var t0=fresco?cache.t:Date.now();
+    window.__zoonsContadores=Promise.all(cats.map(function(c){
+      return contar(c).then(function(n){dados[c]=n;pintar(c,n);}).catch(function(){});
+    })).then(function(){
+      try{ if(Object.keys(dados).length) localStorage.setItem(CHAVE,JSON.stringify({t:t0,dados:dados})); }catch(e){}
+    });
+  }catch(e){}
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -3284,6 +3395,7 @@ let exibidas = [];            // modo por páginas: empresas já mostradas
 let ultimoDoc = null;         // cursor da paginação
 let temMaisFirestore = false;
 let carregando = false;
+let ultimoDocId = null;        // cursor da 2ª página quando a 1ª veio do pré-carregamento (REST)
 let modoCompleto = false;     // true = busca por texto, mapa ou distância
 let listaFiltrada = [];       // modo completo: resultado já filtrado/ordenado
 let mostrarAte = PAGE_SIZE;
@@ -3358,6 +3470,7 @@ function contarCategoria(cat){
 }
 
 async function atualizarContadoresCategorias(){
+    if(window.__zoonsContadores){ return window.__zoonsContadores; }   // já feito pelo script antecipado
     const els = Array.from(document.querySelectorAll('[data-count-for]'));
     const texto = n => n === 0 ? 'nenhuma ainda' : (n + (n === 1 ? ' empresa' : ' empresas'));
     let cache = null;
@@ -3432,8 +3545,25 @@ function listaCompletaEmCache(){
     return (c && Date.now() - c.t < CACHE_MS) ? c : null;
 }
 
+function esqueletoHTML(){ return '<div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div>'; }   // function (e não const): applyFilters() roda antes desta linha
 function mostrarCarregando(){
-    document.getElementById('results').innerHTML = '<div class="no-results" id="loadingState">CARREGANDO EMPRESAS...</div>';
+    document.getElementById('results').innerHTML = esqueletoHTML();
+}
+
+/* Monta a 1ª página a partir do pré-carregamento (REST). Devolve null se não der para garantir
+   o mesmo resultado do caminho normal; aí o site usa o SDK como sempre. */
+function paginaInicialRapida(r){
+    if(!r || !Array.isArray(r.destaque) || !Array.isArray(r.normais)) return null;
+    if(r.destaque.length > PAGE_SIZE) return null;                     // muitos destaques: caminho normal
+    const normais = r.normais.filter(d => d.destaque !== true);
+    const precisa = PAGE_SIZE - r.destaque.length;
+    const loteCheio = r.normais.length >= r.limiteNormais;             // pode haver mais documentos além do lote
+    if(normais.length < precisa && loteCheio) return null;             // os destaques ocuparam o lote
+    const itens = r.destaque.concat(normais.slice(0, precisa));
+    let temMais = normais.length > precisa;
+    if(!temMais && loteCheio) return null;
+    const cursor = (precisa > 0 && normais.length > precisa) ? normais[precisa - 1].id : null;
+    return { itens, temMais, cursor };
 }
 
 function mostrarErro(err){
@@ -3490,13 +3620,34 @@ async function buscarNormais(quantidade){
 
 async function carregarPagina(reset, versao){
     if(reset){
-        ultimoDoc = null; fase = 'destaque'; exibidas = []; allEmpresas = []; temMaisFirestore = false;
+        ultimoDoc = null; ultimoDocId = null; fase = 'destaque'; exibidas = []; allEmpresas = []; temMaisFirestore = false;
         mostrarCarregando();
     }else if(carregando){
         return;
     }
     carregando = true;
     try{
+        // 1ª página sem filtros: usa o que já foi pré-carregado (REST), sem esperar o SDK/WebChannel
+        if(reset && window.__zoonsInicial && !activeCategory && !valorFiltro('filterEstado') && !valorFiltro('filterMunicipio')){
+            const ini = window.__zoonsInicial; window.__zoonsInicial = null;   // uso único
+            let r = null;
+            try{ r = await ini; }catch(e){ r = null; }
+            if(versao !== filtroVersao) return;
+            const p = paginaInicialRapida(r);
+            if(p){
+                fase = 'normal'; ultimoDoc = null; ultimoDocId = p.cursor; temMaisFirestore = p.temMais;
+                exibidas = p.itens; allEmpresas = exibidas;
+                desenhar();
+                return;
+            }
+        }
+        // "Ver mais" depois da 1ª página rápida: busca só o documento-cursor
+        if(!reset && fase === 'normal' && !ultimoDoc && ultimoDocId){
+            const cur = await db.collection('empresas').doc(ultimoDocId).get();
+            if(versao !== filtroVersao) return;
+            ultimoDoc = cur.exists ? cur : null;
+            ultimoDocId = null;
+        }
         let novas = [];
         if(fase === 'destaque'){
             let q = montarQuery().where('destaque', '==', true);
@@ -5901,7 +6052,7 @@ document.addEventListener('keydown', (e) => {
   var home=band.parentNode, next=band.nextSibling;
   var mq=window.matchMedia('(max-width:900px)');
   function place(){
-    var h1=document.querySelector('.intro .hero-copy h1');
+    var h1=document.querySelector('.intro .hero-copy .hero-sub')||document.querySelector('.intro .hero-copy h1');
     if(mq.matches && h1){ if(band.previousElementSibling!==h1) h1.insertAdjacentElement('afterend',band); band.classList.add('in'); }
     else if(band.parentNode!==home){ home.insertBefore(band,next); }
   }
