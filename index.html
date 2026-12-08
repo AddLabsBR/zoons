@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zoons — O profissional certo, perto de você</title>
-<meta name="description" content="Encontre profissionais e empresas de confiança perto de você. Busque por categoria e cidade e chame no WhatsApp na hora, sem taxa por contato.">
-<meta property="og:title" content="Zoons — O profissional certo, perto de você">
-<meta property="og:description" content="Profissionais e empresas de confiança perto de você, em segundos.">
+<title>Zoons — Empresas perto de você, a um toque no WhatsApp</title>
+<meta name="description" content="Encontre empresas e profissionais perto de você e chame direto no WhatsApp. Busque por serviço e cidade. Sem taxa por contato, sem comissão.">
+<meta property="og:title" content="Zoons — Empresas perto de você, a um toque no WhatsApp">
+<meta property="og:description" content="Busque por serviço e cidade e fale direto com quem resolve. Sem taxa por contato, sem comissão.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Vista previa ao compartilhar + ícones. Ao trocar de domínio, atualize as URLs abaixo (og:url, og:image, twitter:image). -->
@@ -15,14 +15,14 @@
 <meta property="og:url" content="https://zoons.com.br/">
 <link rel="canonical" href="https://zoons.com.br/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:image" content="https://zoons.com.br/og-image.jpg?v=2">
+<meta property="og:image" content="https://zoons.com.br/og-image.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zoons — O profissional certo, perto de você">
-<meta name="twitter:image" content="https://zoons.com.br/og-image.jpg?v=2">
+<meta property="og:image:alt" content="Zoons — Empresas perto de você, a um toque no WhatsApp">
+<meta name="twitter:image" content="https://zoons.com.br/og-image.jpg?v=3">
 <meta name="theme-color" content="#0F9A57">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoons.com.br/#org","name":"Zoons","url":"https://zoons.com.br/","logo":"https://zoons.com.br/apple-touch-icon.png","sameAs":["https://www.instagram.com/zoons.br"]},{"@type":"WebSite","@id":"https://zoons.com.br/#site","url":"https://zoons.com.br/","name":"Zoons","description":"Diretório gratuito de empresas e profissionais do Brasil. Busque por categoria, veja avaliações e chame no WhatsApp.","inLanguage":"pt-BR","publisher":{"@id":"https://zoons.com.br/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zoons.com.br/#org","name":"Zoons","url":"https://zoons.com.br/","logo":"https://zoons.com.br/apple-touch-icon.png","sameAs":["https://www.instagram.com/zoons.br"]},{"@type":"WebSite","@id":"https://zoons.com.br/#site","url":"https://zoons.com.br/","name":"Zoons","description":"Diretório gratuito de empresas e profissionais do Brasil. Busque por serviço e cidade e chame direto no WhatsApp, sem taxa por contato.","inLanguage":"pt-BR","publisher":{"@id":"https://zoons.com.br/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://zoons.com.br/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1239,7 +1239,7 @@ footer a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
   .search-band .search-ticket button{padding:8px 14px!important;font-size:12.5px!important}
 }
 
-/* ===== Cabeçalho (escritorio): separa o h1 "O profissional certo, perto de
+/* ===== Cabeçalho (escritorio): separa o h1 "Empresas perto de
    você." do bloco "Ativar minha localização" + chips + vantagens, pra não
    ficar tudo colado. ===== */
 @media(min-width:901px){
@@ -1648,12 +1648,51 @@ html{overflow-x:hidden}
 }
 @media(max-width:360px){#categories.categories{gap:6px!important}#categories .category p{font-size:12px!important}}
 </style>
+
+<style id="lote2">
+.busca-info{margin:0 0 14px;padding:11px 14px;border-radius:14px;background:rgba(14,124,102,.09);border:1px solid rgba(14,124,102,.22);font-size:13.5px;line-height:1.45;color:#17343C}
+.busca-info[hidden]{display:none}
+.busca-info strong{color:var(--accent-dark,#0B5E4D)}
+.busca-info button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent-dark,#0B5E4D);text-decoration:underline;cursor:pointer}
+.m-step-geo,.step-geo{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s}
+.m-step-geo:active,.step-geo:active{transform:scale(.97)}
+.m-step-geo:focus-visible,.step-geo:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* ---- janela de localização ---- */
+.geo-pop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:18px}
+.geo-pop[hidden]{display:none}
+.geo-pop-fundo{position:absolute;inset:0;background:rgba(10,30,25,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:geoFundo .3s ease both}
+.geo-pop.fechando .geo-pop-fundo{animation:geoFundoSai .5s ease both}
+.geo-pop-wrap{position:relative;width:min(340px,100%)}
+.geo-pop-card{position:relative;padding:26px 22px 20px;border-radius:24px;background:linear-gradient(180deg,#fff,#F3FBF7);box-shadow:0 30px 60px -20px rgba(10,50,40,.55),0 0 0 1px rgba(14,124,102,.12);text-align:center;outline:none;animation:geoDesenrola .5s cubic-bezier(.22,.9,.3,1) both}
+.geo-pop-rolo{position:absolute;left:-6px;right:-6px;height:16px;border-radius:9px;pointer-events:none;background:linear-gradient(180deg,#F7FDFA 0%,#CFEBDD 42%,#8FCDB1 58%,#E4F6EE 100%);box-shadow:0 6px 12px -4px rgba(10,50,40,.35);top:calc(100% - 8px);opacity:0}
+.geo-pop.abrindo .geo-pop-rolo{animation:geoRoloAbre .5s cubic-bezier(.22,.9,.3,1) both}
+.geo-pop.fechando .geo-pop-card{animation:geoEnrola .55s cubic-bezier(.55,0,.35,1) both}
+.geo-pop.fechando .geo-pop-rolo{animation:geoRoloFecha .55s cubic-bezier(.55,0,.35,1) both}
+@keyframes geoDesenrola{from{clip-path:inset(0 0 100% 0 round 24px);transform:translateY(-6px)}to{clip-path:inset(0 0 0 0 round 24px);transform:none}}
+@keyframes geoRoloAbre{0%{top:-8px;opacity:1}85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+@keyframes geoEnrola{from{clip-path:inset(0 0 0 0 round 24px);opacity:1}85%{opacity:1}to{clip-path:inset(0 0 100% 0 round 24px);opacity:.2}}
+@keyframes geoRoloFecha{0%{top:calc(100% - 8px);opacity:1}85%{opacity:1}100%{top:-8px;opacity:0}}
+@keyframes geoFundo{from{opacity:0}to{opacity:1}}
+@keyframes geoFundoSai{from{opacity:1}to{opacity:0}}
+.geo-pop-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;display:grid;place-items:center;background:#EAF3EF;color:#2B4A42;cursor:pointer;transition:background .2s,transform .2s}
+.geo-pop-x:hover{background:#DDEBE5;transform:rotate(90deg)}
+.geo-pop-x svg{width:16px;height:16px}
+.geo-pop-ic{width:54px;height:54px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#17B26A,#0E7C66);box-shadow:0 12px 22px -12px rgba(14,124,102,.8)}
+.geo-pop-ic svg{width:26px;height:26px}
+.geo-pop-card h3{margin:0 0 4px;font-size:19px;color:#0F2A33}
+.geo-pop-sub{margin:0 0 12px;font-size:13.5px;line-height:1.4;color:#4A6270}
+.geo-pop-passos{list-style:none;counter-reset:p;margin:0 0 16px;padding:0;text-align:left;display:grid;gap:8px}
+.geo-pop-passos li{counter-increment:p;position:relative;padding:9px 12px 9px 38px;border-radius:12px;background:rgba(14,124,102,.07);font-size:13px;line-height:1.4;color:#17343C}
+.geo-pop-passos li::before{content:counter(p);position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#0E7C66;color:#fff;font-size:11.5px;font-weight:700}
+.geo-pop-ok{width:100%;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,#17B26A,#0E7C66);cursor:pointer;box-shadow:0 14px 24px -14px rgba(14,124,102,.9)}
+@media(prefers-reduced-motion:reduce){.geo-pop-card,.geo-pop-fundo,.geo-pop-rolo{animation:none!important}.geo-pop-rolo{display:none}}
+</style>
 </head>
 
 <body>
 
 <header id="siteHeader">
-    <a href="#top" class="logo" style="text-decoration:none;">zoons</a>
+    <a href="/" class="logo" style="text-decoration:none;" onclick="return irParaInicio(event)" aria-label="Zoons — voltar ao início">zoons</a>
 
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" onclick="toggleMobileMenu()">
         <span></span><span></span><span></span>
@@ -1661,7 +1700,7 @@ html{overflow-x:hidden}
 
     <div class="header-right" id="headerRight">
         <nav class="nav-links" aria-label="Navegação principal">
-            <a href="#top" onclick="closeMobileMenu()">Início</a>
+            <a href="/" onclick="return irParaInicio(event)">Início</a>
             <a href="#categories" onclick="closeMobileMenu()">Categorias</a>
             <a href="#como-funciona" onclick="closeMobileMenu()">Como funciona</a>
             <a href="#vantagens" onclick="closeMobileMenu()">Vantagens</a>
@@ -1706,8 +1745,8 @@ html{overflow-x:hidden}
     <div class="intro-inner">
         <div class="hero-copy">
 
-            <h1><span class="h1-a">O profissional certo,</span><span class="h1-b"><mark>perto</mark> de você.</span></h1>
-            <p class="hero-sub">Empresas e profissionais de todo o Brasil, a um toque no WhatsApp.</p>
+            <h1><span class="h1-a">Empresas</span><span class="h1-b"><mark>perto</mark> de você.</span></h1>
+            <p class="hero-sub">A um toque no WhatsApp. Sem taxa por contato, sem comissão.</p>
 
             <button type="button" class="geo-btn" id="locationPill" onclick="requestLocation()" aria-live="polite">
                 <span class="geo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
@@ -1831,6 +1870,7 @@ html{overflow-x:hidden}
         </div>
     </div>
 
+    <div class="busca-info" id="buscaInfo" hidden></div>
     <div class="results" id="results">
         <div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div><div class="business sk" aria-hidden="true"><div class="sk-cover sk-b"></div><div class="sk-line sk-b" style="width:68%"></div><div class="sk-line sk-b" style="width:44%"></div><div class="sk-line sk-b"></div><div class="sk-btns"><span class="sk-b"></span><span class="sk-b"></span></div></div>
     </div>
@@ -1851,7 +1891,7 @@ html{overflow-x:hidden}
         <span class="eyebrow">TRÊS PASSOS</span>
     </div>
     <div class="steps reveal">
-        <div class="step"><div class="num">1</div><h3>Busque o serviço</h3><p>Digite o que você precisa ou escolha uma categoria.</p></div>
+        <div class="step step-geo" role="button" tabindex="0" onclick="abrirGeoPop(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirGeoPop(this);}" aria-haspopup="dialog"><div class="num">1</div><h3>Busque o serviço</h3><p>Digite o que você precisa ou escolha uma categoria.</p></div>
         <div class="step"><div class="num">2</div><h3>Compare perto de você</h3><p>Veja serviços, endereço e localização no mapa.</p></div>
         <div class="step"><div class="num">3</div><h3>Chame no WhatsApp</h3><p>Fale direto com o profissional e resolva na hora.</p></div>
     </div>
@@ -1867,7 +1907,7 @@ html{overflow-x:hidden}
             <button class="m-cta" type="button" onclick="openModal('register')"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5L6 4h12l1.5 5.5"/><path d="M4.5 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M10 20v-4h4v4"/></svg>Quero anunciar</button>
         </div>
         <ol class="m-steps">
-            <li class="m-step"><div class="m-step-top"><span class="m-num">1</span><span class="m-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><h3>Pesquise</h3><p>Digite o que precisa e sua localização.</p></li>
+            <li class="m-step m-step-geo" role="button" tabindex="0" onclick="abrirGeoPop(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirGeoPop(this);}" aria-haspopup="dialog" aria-label="Pesquise — toque para ver como ativar a localização"><div class="m-step-top"><span class="m-num">1</span><span class="m-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><h3>Pesquise</h3><p>Digite o que precisa e sua localização.</p></li>
             <li class="m-step"><div class="m-step-top"><span class="m-num">2</span><span class="m-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8.5 9h.01M8.5 13h.01M8.5 17h.01M12 9h4M12 13h4M12 17h4"/></svg></span><svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div><h3>Escolha</h3><p>Veja as opções, compare e fale direto pelo WhatsApp.</p></li>
             <li class="m-step"><div class="m-step-top"><span class="m-num">3</span><span class="m-ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7.5L7 20.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"/></svg></span></div><h3>Entre em contato</h3><p>Fale direto com o profissional ou empresa.</p></li>
         </ol>
@@ -1917,16 +1957,38 @@ html{overflow-x:hidden}
 </section>
 
 <section class="container seo-links" id="seoLinks" hidden>
-    <h2>Serviços por cidade</h2>
+    <h2>Explore por serviço e cidade</h2>
     <ul id="seoLinksList"></ul>
 </section>
+
+
+<div class="geo-pop" id="geoPop" hidden>
+    <div class="geo-pop-fundo" onclick="fecharGeoPop()"></div>
+    <div class="geo-pop-wrap" id="geoPopWrap">
+        <div class="geo-pop-card" id="geoPopCard" role="dialog" aria-modal="true" aria-labelledby="geoPopTitulo" tabindex="-1">
+            <button type="button" class="geo-pop-x" onclick="fecharGeoPop()" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="geo-pop-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+            <h3 id="geoPopTitulo">Ative sua localização</h3>
+            <p class="geo-pop-sub">Assim a Zoons mostra só quem atende pertinho de você.</p>
+            <ol class="geo-pop-passos">
+                <li><strong>No celular:</strong> ligue a Localização (GPS) nos ajustes.</li>
+                <li><strong>No navegador:</strong> toque em “Permitir” quando a Zoons pedir.</li>
+                <li><strong>Na Zoons:</strong> toque em “Ativar minha localização”.</li>
+            </ol>
+            <button type="button" class="geo-pop-ok" id="geoPopOk" onclick="ativarDoPopup()">Ativar agora</button>
+        </div>
+        <div class="geo-pop-rolo" aria-hidden="true"></div>
+    </div>
+</div>
 
 <footer>
     <div class="footer-glass">
         <div class="f-top">
             <div class="f-brand">
                 <strong>zoons</strong>
-                <p>O profissional certo, perto de você.</p>
+                <p>Empresas perto de você, a um toque no WhatsApp.</p>
             </div>
             <nav class="f-links" aria-label="Rodapé">
                 <a href="https://www.instagram.com/zoons.br" target="_blank" rel="noopener me" aria-label="Instagram do Zoons">Instagram</a>
@@ -2142,7 +2204,7 @@ function quickCat(c){var el=document.querySelector('.category[data-cat="'+c+'"]'
     var PID='achou-plus', KEY='AIzaSyCL47mY9G1aHQRsHg76nwYzbvAgej3m6EI', CHAVE='achou_contagem', TTL=10*60*1000;
     var els=[].slice.call(document.querySelectorAll('[data-count-for]'));
     if(!els.length) return;
-    function texto(n){return n===0?'nenhuma ainda':(n+(n===1?' empresa':' empresas'));}
+    function texto(n){return n===0?'Em breve':(n+(n===1?' empresa':' empresas'));}
     function lerCache(){var c=null;try{c=JSON.parse(localStorage.getItem(CHAVE)||'null');}catch(e){} return (c&&c.dados)?c:null;}
     function contar(cat){
       var url='https://firestore.googleapis.com/v1/projects/'+PID+'/databases/(default)/documents:runAggregationQuery?key='+KEY;
@@ -3495,7 +3557,18 @@ verificarLinkAnuncio();
 const NOMES_SEO = { 'Celulares':'Celulares', 'Informática':'Informática', 'Automóveis':'Automóveis', 'Imóveis':'Imóveis', 'Beleza':'Beleza', 'Alimentação':'Alimentação', 'Pets':'Pets', 'Construção':'Construção', 'Academia':'Academias', 'Eletricista':'Eletricista', 'Encanador':'Encanador', 'Limpeza':'Limpeza', 'Mecânico':'Mecânico', 'Fretes':'Fretes e mudanças', 'Assistência':'Assistência técnica' };
 function slugSEO(t){ return norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
 function urlServicoCidade(cat, uf, cidade){
-    return '/?servico=' + slugSEO(cat) + (uf ? '&uf=' + encodeURIComponent(uf) : '') + (cidade ? '&cidade=' + slugSEO(cidade) : '');
+    const partes = [];
+    if(cat) partes.push('servico=' + slugSEO(cat));
+    if(uf) partes.push('uf=' + encodeURIComponent(uf));
+    if(cidade) partes.push('cidade=' + slugSEO(cidade));
+    return partes.length ? '/?' + partes.join('&') : '/';
+}
+/* Logo "zoons" do topo = botão Início: recarrega a página como se fosse a 1ª visita (todas as empresas, sem filtros) */
+function irParaInicio(e){
+    if(e && e.preventDefault) e.preventDefault();
+    try{ closeMobileMenu(); }catch(_){}
+    window.location.assign('/');
+    return false;
 }
 function esperarAte(cond, ms){
     return new Promise(function(ok){
@@ -3510,6 +3583,15 @@ function definirMeta(sel, attr, valor){
 async function aplicarRotaSEO(){
     var q = new URLSearchParams(location.search);
     var sv = q.get('servico'), cd = q.get('cidade'), uf = (q.get('uf') || '').toUpperCase();
+    var qBusca = (q.get('q') || '').trim().slice(0, 80);
+    if(qBusca && !sv && !cd){
+        var inp = document.getElementById('searchInput');
+        if(inp){ inp.value = qBusca; }
+        window.__rotaSEO = true;
+        var mq = document.createElement('meta'); mq.name = 'robots'; mq.content = 'noindex, follow'; document.head.appendChild(mq);
+        applyFilters();
+        return;
+    }
     if(!sv && !cd) return;
     var cat = sv ? CATEGORIAS_LISTA.find(function(c){ return slugSEO(c) === sv; }) : null;
     if(sv && !cat) return;
@@ -3545,7 +3627,8 @@ async function aplicarRotaSEO(){
         var h = document.querySelector('#resultsTop h2');
         if(h) h.textContent = titulo;
     }
-    definirMeta('link[rel="canonical"]', 'href', 'https://zoons.com.br' + (cat ? urlServicoCidade(cat, uf, cidadeNome) : '/'));
+    definirMeta('link[rel="canonical"]', 'href', 'https://zoons.com.br' + ((cat || cidadeNome) ? urlServicoCidade(cat, uf, cidadeNome) : '/'));
+    definirMeta('meta[property="og:url"]', 'content', 'https://zoons.com.br' + ((cat || cidadeNome) ? urlServicoCidade(cat, uf, cidadeNome) : '/'));
     applyFilters();
 }
 // Página sem nenhuma empresa não deve ir para o Google (evita páginas vazias)
@@ -3557,25 +3640,82 @@ function atualizarIndexacaoSEO(n){
         m.content = 'noindex, follow';
     }else if(m){ m.remove(); }
 }
-// Links internos (rastreáveis pelo Google) só para combinações que têm empresas
+// Links internos (rastreáveis pelo Google) só para combinações que têm empresas reais
 function atualizarLinksSEO(){
     var box = document.getElementById('seoLinks'), ul = document.getElementById('seoLinksList');
     if(!box || !ul) return;
     if(activeCategory || valorFiltro('filterEstado') || valorFiltro('filterMunicipio') || termoAplicado) return;
-    var mapa = {};
+    var combos = {}, cidades = {}, servicos = {};
     (allEmpresas || []).forEach(function(e){
-        if(!e || !e.categoria || !e.cidade || !e.estado || CATEGORIAS_LISTA.indexOf(e.categoria) < 0) return;
+        if(!e || !e.categoria || CATEGORIAS_LISTA.indexOf(e.categoria) < 0) return;
+        servicos[e.categoria] = (servicos[e.categoria] || 0) + 1;
+        if(!e.cidade || !e.estado) return;
         var k = e.categoria + '|' + e.estado + '|' + e.cidade;
-        mapa[k] = mapa[k] || { cat: e.categoria, uf: e.estado, cidade: e.cidade, n: 0 };
-        mapa[k].n++;
+        combos[k] = combos[k] || { cat: e.categoria, uf: e.estado, cidade: e.cidade, n: 0 };
+        combos[k].n++;
+        var kc = e.estado + '|' + e.cidade;
+        cidades[kc] = cidades[kc] || { uf: e.estado, cidade: e.cidade, n: 0 };
+        cidades[kc].n++;
     });
-    var itens = Object.keys(mapa).map(function(k){ return mapa[k]; }).sort(function(a, b){ return b.n - a.n; }).slice(0, 24);
-    if(!itens.length){ box.hidden = true; return; }
-    ul.innerHTML = itens.map(function(i){
-        return '<li><a href="' + esc(urlServicoCidade(i.cat, i.uf, i.cidade)) + '">' + esc(NOMES_SEO[i.cat] + ' em ' + i.cidade) + '</a></li>';
-    }).join('');
+    function ordena(o){ return Object.keys(o).map(function(k){ return o[k]; }).sort(function(a, b){ return b.n - a.n; }); }
+    var html = '';
+    ordena(combos).slice(0, 24).forEach(function(i){ html += '<li><a href="' + esc(urlServicoCidade(i.cat, i.uf, i.cidade)) + '">' + esc(NOMES_SEO[i.cat] + ' em ' + i.cidade) + '</a></li>'; });
+    ordena(cidades).slice(0, 12).forEach(function(i){ html += '<li><a href="' + esc(urlServicoCidade(null, i.uf, i.cidade)) + '">Empresas em ' + esc(i.cidade) + '</a></li>'; });
+    Object.keys(servicos).forEach(function(c){ html += '<li><a href="' + esc(urlServicoCidade(c)) + '">' + esc(NOMES_SEO[c]) + ' no Brasil</a></li>'; });
+    if(!html){ box.hidden = true; return; }
+    ul.innerHTML = html;
     box.hidden = false;
 }
+// Dados estruturados (lista de empresas) só nas páginas por serviço/cidade e só com empresas reais
+function atualizarListaLD(itens){
+    var antigo = document.getElementById('ld-lista');
+    if(antigo) antigo.remove();
+    if(!window.__rotaSEO || !itens || !itens.length) return;
+    var base = (document.querySelector('link[rel="canonical"]') || {}).href || 'https://zoons.com.br/';
+    var ld = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: itens.slice(0, 20).map(function(e, i){
+        return { '@type': 'ListItem', position: i + 1, item: { '@type': 'LocalBusiness', name: e.nome, url: base,
+            address: { '@type': 'PostalAddress', addressLocality: e.cidade || undefined, addressRegion: e.estado || undefined, addressCountry: 'BR' } } };
+    }) };
+    var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'ld-lista'; sc.textContent = JSON.stringify(ld);
+    document.head.appendChild(sc);
+}
+
+/* ===== Janela "ative sua localização" (card Pesquise do Como funciona) ===== */
+let _geoPopGatilho = null, _geoPopTimer = null;
+function abrirGeoPop(gatilho){
+    const pop = document.getElementById('geoPop');
+    if(!pop || !pop.hidden) return;
+    _geoPopGatilho = gatilho || null;
+    const ok = document.getElementById('geoPopOk');
+    if(ok) ok.textContent = userLat !== null ? 'Sua localização já está ativa ✓' : 'Ativar agora';
+    pop.classList.remove('fechando');
+    pop.hidden = false;
+    pop.classList.add('abrindo');
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', _geoPopTecla);
+    setTimeout(() => { const c = document.getElementById('geoPopCard'); if(c) c.focus({ preventScroll: true }); pop.classList.remove('abrindo'); }, 520);
+}
+function fecharGeoPop(depois){
+    const pop = document.getElementById('geoPop');
+    if(!pop || pop.hidden || pop.classList.contains('fechando')) return;
+    const reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pop.classList.remove('abrindo');
+    pop.classList.add('fechando');
+    clearTimeout(_geoPopTimer);
+    _geoPopTimer = setTimeout(() => {
+        pop.hidden = true;
+        pop.classList.remove('fechando');
+        document.documentElement.style.overflow = '';
+        document.removeEventListener('keydown', _geoPopTecla);
+        if(_geoPopGatilho && _geoPopGatilho.focus) _geoPopGatilho.focus({ preventScroll: true });
+        if(typeof depois === 'function') depois();
+    }, reduz ? 0 : 560);
+}
+function _geoPopTecla(e){ if(e.key === 'Escape') fecharGeoPop(); }
+function ativarDoPopup(){
+    fecharGeoPop(() => { if(userLat === null) requestLocation(); });
+}
+
 setTimeout(aplicarRotaSEO, 0);   // depois de todas as constantes (CATEGORIAS_LISTA) existirem
 
 const FAIXAS_PRECO = ['Sob orçamento', 'Até R$ 100', 'R$ 100 a R$ 300', 'R$ 300 a R$ 1.000', 'Acima de R$ 1.000'];
@@ -3645,7 +3785,7 @@ function contarCategoria(cat){
 async function atualizarContadoresCategorias(){
     if(window.__zoonsContadores){ return window.__zoonsContadores; }   // já feito pelo script antecipado
     const els = Array.from(document.querySelectorAll('[data-count-for]'));
-    const texto = n => n === 0 ? 'nenhuma ainda' : (n + (n === 1 ? ' empresa' : ' empresas'));
+    const texto = n => n === 0 ? 'Em breve' : (n + (n === 1 ? ' empresa' : ' empresas'));
     let cache = null;
     try{ cache = JSON.parse(sessionStorage.getItem('achou_contagem') || 'null'); }catch(e){}
     if(cache && Date.now() - cache.t < CACHE_MS){
@@ -3911,15 +4051,79 @@ function palavraBateTexto(palavra, texto){
     );
 }
 
-/* Uma empresa entra no resultado se CADA palavra digitada bater em algum lugar
-   (nome, categoria ou descrição) — não precisa ser a frase inteira igualzinha,
-   nem estar tudo junto, nem escrita 100% certa. */
-function empresaBateBusca(e, termo){
-    const texto = norm(e.nome) + ' ' + norm(e.categoria) + ' ' + norm(e.descricao);
-    const palavras = termo.split(/\s+/).filter(Boolean);
-    return palavras.every(p => palavraBateTexto(p, texto));
+/* ===== BUSCA INTELIGENTE =====
+   O cliente escreve do jeito que fala ("consertar minha geladeira", "trocar pneu") e a Zoons entende o
+   serviço: cada categoria tem um vocabulário de palavras/frases; a categoria com mais acertos vence.
+   Com a localização ativa, mostra só quem está perto (5 km; se não houver ninguém, amplia: 10, 25, 50). */
+const RAIOS_BUSCA = [5, 10, 25, 50];
+const STOP_BUSCA = new Set(('a o as os um uma uns umas de do da dos das no na nos nas em para pra por com sem e ou que meu minha meus minhas seu sua '
+  + 'preciso precisando precisa precisamos quero queria gostaria busco procuro procurando algum alguem alguma perto proximo proxima aqui mim me eu '
+  + 'tem tenho estou esta ta muito mais melhor bom boa barato barata urgente agora hoje como onde qual quem ver ha la favor ajuda ajudar').split(' '));
+const VERBOS_BUSCA = ['consert','arrum','repar','manuten','troc','instal','revis','fazer'];
+/* termos terminados em "|" só valem como palavra inteira; os demais valem como começo de palavra */
+const LEXICO_BUSCA = {
+  'Celulares': ['celular','celulares','iphone','smartphone','android','samsung','motorola','xiaomi','desbloque','pelicula','capinha','carregador','tela do cel','bateria do cel','formatar cel','whatsapp travando'],
+  'Informática': ['computador','notebook','laptop','pc|','impressora','formatar','formatac','windows','roteador','wifi','wi-fi','virus','monitor','teclado','mouse|','backup','ssd|','hd|','software','informatica','cartucho','toner','rede de computador','site|','sites|'],
+  'Automóveis': ['carro','carros','automovel','automoveis','veiculo','seminovo','zero km','comprar carro','vender carro','lava jato','lavagem de carro','carro usado','moto|','motos|','revenda'],
+  'Imóveis': ['imovel','imoveis','apartament','terreno','aluguel','alugar','kitnet','sobrado','imobiliaria','corretor','comprar casa','vender casa','casa para alugar','venda de casa','condominio','lote|','lotes|'],
+  'Beleza': ['cabelo','cabelereir','cabeleireir','barbear','barbeiro','barba','corte','manicure','pedicure','unha','sobrancelha','maquiagem','estetic','depila','salao','massagem','penteado','hidrata','progressiva','escova','tintura','design de sobrancelha','cilios','micropigment'],
+  'Alimentação': ['restaurante','lanche','pizza','hamburg','marmita','comida','delivery','padaria','bolo','doce','salgado','cafe|','almoco','jantar','churrasc','confeitaria','buffet','sorvete','acai','marmitex','refeicao','salgadinho','festa infantil comida','encomenda de bolo'],
+  'Pets': ['cachorro','cachorros','gato|','gatos|','pet|','pets|','veterinari','racao','tosa','banho e tosa','adestr','cao|','caes|','filhote','hotel para pet','hotelzinho','passeador','petshop','pet shop','vacina do cachorro','castrar'],
+  'Construção': ['pedreiro','obra','obras','reforma','pintor','pintura','gesso','drywall','azulejo','piso|','pisos|','ceramica','telhado','telhadista','laje','concreto','marceneir','carpinteir','serralheir','vidraceir','portao','forro','cimento','construc','material de constru','fachada','muro|','calcada','impermeabiliz'],
+  'Academia': ['academia','treino','personal','musculac','pilates','crossfit','yoga','fitness','emagrec','funcional','treinar','ginastica','spinning','natacao','lutas','muay thai','jiu'],
+  'Eletricista': ['eletric','fio|','fios|','tomada','interruptor','disjuntor','fiacao','curto circuito','chuveiro','luz|','luzes|','lampada','quadro de luz','energia','gerador','cerca eletrica','interfone','cftv','camera de seguranca','alarme','ventilador de teto','lustre','poste','fase|','medidor'],
+  'Encanador': ['encanad','cano|','canos|','vazamento','vazando','torneira','privada','vaso sanitario','esgoto','entupid','desentup','caixa d','hidraulic','pia|','ralo','descarga','registro|','bomba d','agua|','infiltracao','sifao','mangueira'],
+  'Limpeza': ['limpeza','faxina','diarista','faxineira','higieniz','limpar','lavagem de sofa','lavar sofa','dedetiz','pos obra','pos-obra','lavanderia','vidros','jardin','piscina','limpa fossa','desinset','impermeabilizacao de sofa','passadeira','empregada'],
+  'Mecânico': ['mecanic','oficina','pneu','pneus','borrach','freio','freios','embreag','suspens','alinhament','balanceament','revisao do carro','oleo|','troca de oleo','motor|','escapament','radiador','injecao','funilaria','guincho','vela|','correia','amortecedor','bateria do carro','bateria de carro','carro nao pega','carro falhando','ar condicionado do carro','cambio'],
+  'Fretes': ['frete','fretes','mudanca','mudancas','carreto','caminhao','motoboy','entrega|','entregas|','van|','carga|','cargas|','transporte','transportar','levar moveis','montador de moveis','montagem de moveis','bau|'],
+  'Assistência': ['assistencia','assistencia tecnica','geladeira','refriger','freezer','ar condicionado','arcondicionado','ar-condicionado','split|','maquina de lavar','lava e seca','lavadora','secadora','microondas','micro-ondas','fogao','televisao','tv|','tvs|','ventilador','eletrodomestic','forno','bebedouro','camara fria','climatiz','cooler|','coifa','cafeteira','aspirador','liquidificador','batedeira','som|','home theater','videogame','console|','playstation','xbox']
+};
+function kwBate(str, kw){
+    const exato = kw.endsWith('|');
+    const k = exato ? kw.slice(0, -1) : kw;
+    return exato ? (' ' + str + ' ').includes(' ' + k + ' ') : (' ' + str).includes(' ' + k);
 }
+function tokensSignificativos(termo){
+    return termo.split(/[^a-z0-9]+/).filter(t => t && !STOP_BUSCA.has(t) && !VERBOS_BUSCA.some(v => t.startsWith(v.trim())));
+}
+/* Entende a intenção: devolve as categorias mais prováveis e as palavras "de conteúdo" da frase */
+function interpretarBusca(termo){
+    const str = termo;
+    const pontos = {};
+    Object.keys(LEXICO_BUSCA).forEach(cat => {
+        let sc = 0;
+        LEXICO_BUSCA[cat].forEach(kw => { if(kwBate(str, kw)) sc += (kw.indexOf(' ') > 0 ? 1.5 : 1); });
+        if(sc === 0){
+            // tolerância a erro de digitação em palavras longas (ex.: "geladera", "eletrisista")
+            const toks = str.split(/[^a-z0-9]+/).filter(t => t.length >= 6);
+            LEXICO_BUSCA[cat].forEach(kw => {
+                const raiz = kw.replace('|', '');
+                if(raiz.length >= 6 && raiz.indexOf(' ') < 0 && toks.some(t => distanciaEdicao(t.slice(0, raiz.length), raiz) <= 1)) sc += 0.8;
+            });
+        }
+        if(sc > 0) pontos[cat] = sc;
+    });
+    const verboConserto = /(^| )(consert|arrum|repar|manuten|troc|revis|instal)/.test(str);
+    const verboCompra = /(^| )(compr|vend|alug|anunci|financ)/.test(str);
+    if(pontos['Automóveis'] && pontos['Mecânico']){
+        if(verboConserto && !verboCompra) delete pontos['Automóveis'];
+        else if(verboCompra) delete pontos['Mecânico'];
+    }
+    const maior = Math.max(0, ...Object.values(pontos));
+    const cats = Object.keys(pontos).filter(c => pontos[c] >= maior * 0.6).sort((a, b) => pontos[b] - pontos[a]).slice(0, 2);
+    return { cats: cats, tokens: tokensSignificativos(termo) };
+}
+/* 2 = bate no texto da empresa; 1 = só pela categoria entendida; 0 = não serve */
+function relevanciaBusca(e, termo, intent){
+    const texto = norm(e.nome) + ' ' + norm(e.categoria) + ' ' + norm(e.descricao) + ' ' + norm(e.servicos || '');
+    const palavras = (intent.tokens.length ? intent.tokens : termo.split(/\s+/)).filter(Boolean);
+    if(palavras.length && palavras.every(p => palavraBateTexto(p, texto))) return 2;
+    if(intent.cats.indexOf(e.categoria) >= 0) return 1;
+    return 0;
+}
+function empresaBateBusca(e, termo){ return relevanciaBusca(e, termo, interpretarBusca(termo)) > 0; }
 
+let buscaInfo = null;
 function prepararListaFiltrada(){
     let lista = allEmpresas.map(e => {
         if(userLat !== null && typeof e.lat === 'number' && typeof e.lng === 'number'){
@@ -3929,19 +4133,40 @@ function prepararListaFiltrada(){
         }
         return e;
     });
+    buscaInfo = null;
     if(termoAplicado){
-        lista = lista.filter(e => empresaBateBusca(e, termoAplicado));
+        const intent = interpretarBusca(termoAplicado);
+        lista = lista.filter(e => { const r = relevanciaBusca(e, termoAplicado, intent); e._rel = r; return r > 0; });
+        if(intent.cats.length){
+            buscaInfo = { cats: intent.cats, loc: userLat !== null, raio: null };
+            if(userLat !== null){
+                const raio = RAIOS_BUSCA.find(R => lista.some(e => typeof e._distancia === 'number' && e._distancia <= R));
+                if(raio){
+                    lista = lista.filter(e => typeof e._distancia === 'number' && e._distancia <= raio);
+                    buscaInfo.raio = raio;
+                }
+            }
+        }
     }
-    if(userLat !== null){
-        lista = lista.slice().sort((a, b) => {
-            const da = typeof a._distancia === 'number' ? a._distancia : Infinity;
-            const db = typeof b._distancia === 'number' ? b._distancia : Infinity;
-            return da - db;
-        });
+    const dist = e => typeof e._distancia === 'number' ? e._distancia : Infinity;
+    if(userLat !== null || termoAplicado){
+        lista = lista.slice().sort((a, b) => ((b._rel || 0) - (a._rel || 0)) || (userLat !== null ? dist(a) - dist(b) : 0));
     }
-    // Plano Destaque primeiro (ordenação estável: dentro de cada grupo continua valendo a distância)
+    // Plano Destaque primeiro (ordenação estável: dentro de cada grupo continua valendo a relevância/distância)
     lista = lista.slice().sort((a, b) => (b.destaque === true) - (a.destaque === true));
     listaFiltrada = lista;
+}
+function atualizarBuscaInfo(){
+    const el = document.getElementById('buscaInfo');
+    if(!el) return;
+    if(!buscaInfo || !termoAplicado || !modoCompleto){ el.hidden = true; return; }
+    const nomes = buscaInfo.cats.map(c => (NOMES_SEO[c] || c)).join(' ou ');
+    let html;
+    if(buscaInfo.loc && buscaInfo.raio) html = 'Entendi que você procura <strong>' + esc(nomes) + '</strong>. Mostrando quem atende até <strong>' + buscaInfo.raio + ' km</strong> de você.';
+    else if(buscaInfo.loc) html = 'Entendi que você procura <strong>' + esc(nomes) + '</strong>. Ninguém com localização até 50 km — mostrando todos.';
+    else html = 'Entendi que você procura <strong>' + esc(nomes) + '</strong>. <button type="button" onclick="requestLocation()">Ativar localização</button> para ver só quem está pertinho de você.';
+    el.innerHTML = html;
+    el.hidden = false;
 }
 
 function desenhar(){
@@ -3960,7 +4185,7 @@ function desenhar(){
             (mais ? '<div class="load-more-wrap"><button type="button" class="load-more" onclick="verMais(this)">Ver mais</button></div>' : '');
     }
     updateMapMarkers(modoCompleto ? listaFiltrada : exibidas);
-    try{ atualizarIndexacaoSEO(n); atualizarLinksSEO(); }catch(e){}
+    try{ atualizarBuscaInfo(); atualizarIndexacaoSEO(n); atualizarLinksSEO(); atualizarListaLD(itens); }catch(e){}
 }
 
 function verMais(btn){
@@ -5748,7 +5973,7 @@ function catSegura(c){ return CATEGORIAS_LISTA.indexOf(c) >= 0 ? c : ''; }
         var els = box.querySelectorAll('[data-count-for]'), total = 0, prontos = 0;
         els.forEach(function(el){
             var t = (el.textContent || '').trim(), m = t.match(/^(\d+)\s/);
-            if(m){ total += +m[1]; prontos++; } else if(/^nenhuma/i.test(t)){ prontos++; }
+            if(m){ total += +m[1]; prontos++; } else if(/^em breve/i.test(t)){ prontos++; }
         });
         if(!els.length || prontos < els.length) return;
         alvo.textContent = total === 0 ? 'SEJA A PRIMEIRA EMPRESA · TOQUE PARA FILTRAR'
