@@ -1624,7 +1624,15 @@ html{overflow-x:hidden}
 #categories .category p{font-size:19px!important;font-weight:800;line-height:1.15!important}
 #categories .category .count{display:block;padding-bottom:14px;margin-top:3px;font-family:'Inter',system-ui,sans-serif!important;font-size:12px!important;letter-spacing:0;color:rgba(255,255,255,.85)!important}
 #categories .category:hover{transform:translateY(-4px)!important;box-shadow:0 22px 40px -24px rgba(15,42,51,.6)!important}
-#categories .category.active{transform:none!important;box-shadow:0 0 0 3px #0F9D6B,0 18px 34px -22px rgba(15,42,51,.6)!important;border-color:#0F9D6B!important}
+/* Categoria selecionada ("Pedestal aceso"): cartão sobe um pouco, sombra verde curta e nítida e a luz do pedestal acende e "respira" devagar */
+#categories .category{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)!important}
+#categories .category::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;pointer-events:none;opacity:0;transform-origin:50% 100%;mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(156,251,214,0),rgba(156,251,214,.95) 50%,rgba(156,251,214,0)) 50% 100%/56% 2px no-repeat,radial-gradient(78% 62% at 50% 100%,rgba(88,232,176,.9),rgba(88,232,176,.38) 46%,rgba(88,232,176,0) 72%)}
+#categories .category.active{transform:translateY(-3px)!important;border-color:rgba(15,42,51,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 16px 26px -16px rgba(15,157,107,.5),0 2px 6px rgba(16,36,44,.08)!important}
+#categories .category.active::before{animation:zCatLuz .7s cubic-bezier(.2,.8,.2,1) both,zCatRespira 3.6s ease-in-out .7s infinite}
+@keyframes zCatLuz{from{opacity:0;transform:scaleY(.55)}to{opacity:1;transform:scaleY(1)}}
+@keyframes zCatRespira{0%,100%{opacity:1}50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){#categories .category{transition:none!important}#categories .category.active::before{animation:none;opacity:1}}
 #categories .category[data-cat="Celulares"]{background-image:url("img/celulares.webp")!important}
 #categories .category[data-cat="Informática"]{background-image:url("img/informatica.webp")!important}
 #categories .category[data-cat="Automóveis"]{background-image:url("img/automoveis.webp")!important}
