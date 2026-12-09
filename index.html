@@ -3359,13 +3359,60 @@ function seloMarca(marca){
     const sigla = marca.replace('Outra marca','?').slice(0, 2).toUpperCase();
     return `<span class="anuncio-selo-marca" style="background:${corMarca(marca)}">${esc(sigla)}</span>`;
 }
+/* Motos (categoria Automóveis, tipo de veículo "Moto"): marcas e modelos mais comuns no Brasil. */
+const MOTOS_MODELOS = {
+    'Honda': ['CG 160','CG 125','Biz 125','Pop 110i','Fan 160','Bros 160','XRE 190','XRE 300','CB 300F Twister','CB 500','PCX','Elite 125','Outro'],
+    'Yamaha': ['Factor 150','Fazer 150','Fazer 250','Lander 250','Crosser 150','XTZ 150','MT-03','MT-07','NMax 160','XMax 250','Neo 125','Outro'],
+    'Suzuki': ['Yes 125','Burgman 125','Intruder 125','Gixxer 250','V-Strom 650','GSX-S750','Outro'],
+    'Kawasaki': ['Ninja 400','Z400','Z650','Versys 650','Vulcan S','Outro'],
+    'Haojue': ['DK 150','DR 160','Master Ride 150','Chopper Road 150','Outro'],
+    'Shineray': ['Jet 125','SHI 175','Outro'],
+    'Dafra': ['Citycom 300','Outro'],
+    'BMW': ['G 310 R','G 310 GS','F 850 GS','R 1250 GS','Outro'],
+    'Triumph': ['Trident 660','Tiger 900','Street Triple','Speed 400','Outro'],
+    'Royal Enfield': ['Meteor 350','Classic 350','Hunter 350','Himalayan','Outro'],
+    'Harley-Davidson': ['Iron 883','Sportster S','Street Glide','Outro'],
+    'Outra marca': ['Outro']
+};
+const CARROCERIAS_CARRO = ['Hatch','Sedã','SUV/Crossover','Picape','Perua/SW','Conversível','Van/Utilitário','Outro'];
+const TIPOS_MOTO = ['Street / Urbana','Scooter','Trail / Offroad','Esportiva','Custom','Naked','Touring / Big trail','Cub / Biz','Elétrica','Outro'];
+const COMBUSTIVEIS_CARRO = ['Gasolina','Etanol','Flex','Diesel','Híbrido','Elétrico'];
+const COMBUSTIVEIS_MOTO = ['Gasolina','Flex','Elétrico'];
+function baseVeiculos(){
+    const t = document.getElementById('anTipoVeic');
+    return (t && t.value === 'Moto') ? MOTOS_MODELOS : MARCAS_MODELOS;
+}
 function populateModelosVeiculo(marcaSelecionada, modeloAtual){
     const selMarca = document.getElementById('anMarca');
     const selModelo = document.getElementById('anModelo');
     if(!selMarca || !selModelo) return;
     const marca = marcaSelecionada || selMarca.value;
-    const modelos = MARCAS_MODELOS[marca] || ['Outro'];
+    const modelos = baseVeiculos()[marca] || ['Outro'];
     selModelo.innerHTML = modelos.map(m => `<option ${m === modeloAtual ? 'selected' : ''}>${esc(m)}</option>`).join('');
+}
+/* Troca o formulário entre Carro e Moto: marcas/modelos, combustível, tipo (carroceria/tipo de moto), cilindrada e câmbio. */
+function aplicarTipoVeiculo(tipo, a){
+    const selMarca = document.getElementById('anMarca');
+    if(!selMarca) return;
+    const moto = tipo === 'Moto';
+    const base = moto ? MOTOS_MODELOS : MARCAS_MODELOS;
+    const marcas = Object.keys(base);
+    const marca = (a && a.marca && base[a.marca]) ? a.marca : marcas[0];
+    selMarca.innerHTML = marcas.map(m => `<option ${m === marca ? 'selected' : ''}>${esc(m)}</option>`).join('');
+    populateModelosVeiculo(marca, a ? a.modelo : null);
+    const comb = document.getElementById('anCombustivel');
+    if(comb){
+        const lista = moto ? COMBUSTIVEIS_MOTO : COMBUSTIVEIS_CARRO;
+        comb.innerHTML = lista.map(t => `<option ${a && a.combustivel === t ? 'selected' : ''}>${t}</option>`).join('');
+    }
+    const car = document.getElementById('anCarroceria');
+    if(car){
+        const lista = moto ? TIPOS_MOTO : CARROCERIAS_CARRO;
+        car.innerHTML = lista.map(t => `<option ${a && a.carroceria === t ? 'selected' : ''}>${t}</option>`).join('');
+    }
+    const lbl = document.getElementById('anLblCarroceria'); if(lbl) lbl.textContent = moto ? 'Tipo de moto' : 'Carroceria';
+    const wc = document.getElementById('anWrapCambio'); if(wc) wc.style.display = moto ? 'none' : '';
+    const wk = document.getElementById('anWrapCilindrada'); if(wk) wk.style.display = moto ? '' : 'none';
 }
 
 
@@ -4064,7 +4111,7 @@ const VERBOS_BUSCA = ['consert','arrum','repar','manuten','troc','instal','revis
 const LEXICO_BUSCA = {
   'Celulares': ['celular','celulares','iphone','smartphone','android','samsung','motorola','xiaomi','desbloque','pelicula','capinha','carregador','tela do cel','bateria do cel','formatar cel','whatsapp travando'],
   'Informática': ['computador','notebook','laptop','pc|','impressora','formatar','formatac','windows','roteador','wifi','wi-fi','virus','monitor','teclado','mouse|','backup','ssd|','hd|','software','informatica','cartucho','toner','rede de computador','site|','sites|'],
-  'Automóveis': ['carro','carros','automovel','automoveis','veiculo','seminovo','zero km','comprar carro','vender carro','lava jato','lavagem de carro','carro usado','moto|','motos|','revenda'],
+  'Automóveis': ['carro','carros','automovel','automoveis','veiculo','seminovo','zero km','comprar carro','vender carro','lava jato','lavagem de carro','carro usado','moto|','motos|','motocicleta','moto usada','moto nova','comprar moto','vender moto','revenda'],
   'Imóveis': ['imovel','imoveis','apartament','terreno','aluguel','alugar','kitnet','sobrado','imobiliaria','corretor','comprar casa','vender casa','casa para alugar','venda de casa','condominio','lote|','lotes|'],
   'Beleza': ['cabelo','cabelereir','cabeleireir','barbear','barbeiro','barba','corte','manicure','pedicure','unha','sobrancelha','maquiagem','estetic','depila','salao','massagem','penteado','hidrata','progressiva','escova','tintura','design de sobrancelha','cilios','micropigment'],
   'Alimentação': ['restaurante','lanche','pizza','hamburg','marmita','comida','delivery','padaria','bolo','doce','salgado','cafe|','almoco','jantar','churrasc','confeitaria','buffet','sorvete','acai','marmitex','refeicao','salgadinho','festa infantil comida','encomenda de bolo'],
@@ -4074,7 +4121,7 @@ const LEXICO_BUSCA = {
   'Eletricista': ['eletric','fio|','fios|','tomada','interruptor','disjuntor','fiacao','curto circuito','chuveiro','luz|','luzes|','lampada','quadro de luz','energia','gerador','cerca eletrica','interfone','cftv','camera de seguranca','alarme','ventilador de teto','lustre','poste','fase|','medidor'],
   'Encanador': ['encanad','cano|','canos|','vazamento','vazando','torneira','privada','vaso sanitario','esgoto','entupid','desentup','caixa d','hidraulic','pia|','ralo','descarga','registro|','bomba d','agua|','infiltracao','sifao','mangueira'],
   'Limpeza': ['limpeza','faxina','diarista','faxineira','higieniz','limpar','lavagem de sofa','lavar sofa','dedetiz','pos obra','pos-obra','lavanderia','vidros','jardin','piscina','limpa fossa','desinset','impermeabilizacao de sofa','passadeira','empregada'],
-  'Mecânico': ['mecanic','oficina','pneu','pneus','borrach','freio','freios','embreag','suspens','alinhament','balanceament','revisao do carro','oleo|','troca de oleo','motor|','escapament','radiador','injecao','funilaria','guincho','vela|','correia','amortecedor','bateria do carro','bateria de carro','carro nao pega','carro falhando','ar condicionado do carro','cambio'],
+  'Mecânico': ['mecanic','oficina','moto|','motos|','motocicleta','pneu','pneus','borrach','freio','freios','embreag','suspens','alinhament','balanceament','revisao do carro','oleo|','troca de oleo','motor|','escapament','radiador','injecao','funilaria','guincho','vela|','correia','amortecedor','bateria do carro','bateria de carro','carro nao pega','carro falhando','ar condicionado do carro','cambio'],
   'Fretes': ['frete','fretes','mudanca','mudancas','carreto','caminhao','motoboy','entrega|','entregas|','van|','carga|','cargas|','transporte','transportar','levar moveis','montador de moveis','montagem de moveis','bau|'],
   'Assistência': ['assistencia','assistencia tecnica','geladeira','refriger','freezer','ar condicionado','arcondicionado','ar-condicionado','split|','maquina de lavar','lava e seca','lavadora','secadora','microondas','micro-ondas','fogao','televisao','tv|','tvs|','ventilador','eletrodomestic','forno','bebedouro','camara fria','climatiz','cooler|','coifa','cafeteira','aspirador','liquidificador','batedeira','som|','home theater','videogame','console|','playstation','xbox']
 };
@@ -4244,7 +4291,7 @@ function initMap(){
             '<div class="no-results" style="padding-top:60px;">NÃO FOI POSSÍVEL CARREGAR O MAPA. VERIFIQUE SUA CONEXÃO E TENTE NOVAMENTE.</div>';
         return;
     }
-    leafletMap = L.map('leafletMap').setView(
+    leafletMap = L.map('leafletMap', { scrollWheelZoom: false, minZoom: 5 }).setView(
         [userLat || CIDADE_LAT, userLng || CIDADE_LNG], 12
     );
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -5435,12 +5482,17 @@ async function abrirFormAnuncio(empresaId, categoria, anuncioId, assinaturaStatu
     `;
     const camposServico = !isServico ? '' : servicoFormHTML(categoria, a, campoEstilo, pills);
     const camposAutomoveis = !isAutomovel ? '' : `
+        <div style="margin-top:10px;">
+            <label style="font-size:12px;color:var(--muted);">Tipo de veículo</label>
+            <select id="anTipoVeic" style="${campoEstilo}" onchange="aplicarTipoVeiculo(this.value, null)">
+                <option value="Carro" ${a.tipo_veiculo !== 'Moto' ? 'selected' : ''}>Carro / utilitário</option>
+                <option value="Moto" ${a.tipo_veiculo === 'Moto' ? 'selected' : ''}>Moto</option>
+            </select>
+        </div>
         <div class="anuncio-form-grid" style="margin-top:10px;">
             <div>
                 <label style="font-size:12px;color:var(--muted);">Marca</label>
-                <select id="anMarca" style="${campoEstilo}" onchange="populateModelosVeiculo(this.value, null)">
-                    ${Object.keys(MARCAS_MODELOS).map(m => `<option ${a.marca===m?'selected':''}>${esc(m)}</option>`).join('')}
-                </select>
+                <select id="anMarca" style="${campoEstilo}" onchange="populateModelosVeiculo(this.value, null)"></select>
             </div>
             <div>
                 <label style="font-size:12px;color:var(--muted);">Modelo</label>
@@ -5460,21 +5512,21 @@ async function abrirFormAnuncio(empresaId, categoria, anuncioId, assinaturaStatu
             </div>
             <div>
                 <label style="font-size:12px;color:var(--muted);">Combustível</label>
-                <select id="anCombustivel" style="${campoEstilo}">
-                    ${['Gasolina','Etanol','Flex','Diesel','Híbrido','Elétrico'].map(t => `<option ${a.combustivel===t?'selected':''}>${t}</option>`).join('')}
-                </select>
+                <select id="anCombustivel" style="${campoEstilo}"></select>
             </div>
-            <div>
+            <div id="anWrapCilindrada" style="display:none;">
+                <label style="font-size:12px;color:var(--muted);">Cilindrada (cc)</label>
+                <input id="anCilindrada" type="number" min="0" max="3000" placeholder="Ex: 160" value="${a.cilindrada ?? ''}" style="${campoEstilo}">
+            </div>
+            <div id="anWrapCambio">
                 <label style="font-size:12px;color:var(--muted);">Câmbio</label>
                 <select id="anCambio" style="${campoEstilo}">
                     ${['Manual','Automático','Automatizado','CVT'].map(t => `<option ${a.cambio===t?'selected':''}>${t}</option>`).join('')}
                 </select>
             </div>
             <div>
-                <label style="font-size:12px;color:var(--muted);">Carroceria</label>
-                <select id="anCarroceria" style="${campoEstilo}">
-                    ${['Hatch','Sedã','SUV/Crossover','Picape','Perua/SW','Conversível','Van/Utilitário','Outro'].map(t => `<option ${a.carroceria===t?'selected':''}>${t}</option>`).join('')}
-                </select>
+                <label id="anLblCarroceria" style="font-size:12px;color:var(--muted);">Carroceria</label>
+                <select id="anCarroceria" style="${campoEstilo}"></select>
             </div>
             <div>
                 <label style="font-size:12px;color:var(--muted);">Cor</label>
@@ -5530,7 +5582,7 @@ async function abrirFormAnuncio(empresaId, categoria, anuncioId, assinaturaStatu
         initMapaAnuncio(anLatAtual, anLngAtual);
     }
     if(isAutomovel){
-        populateModelosVeiculo(a.marca || Object.keys(MARCAS_MODELOS)[0], a.modelo);
+        aplicarTipoVeiculo(a.tipo_veiculo === 'Moto' ? 'Moto' : 'Carro', a);
     }
 }
 
@@ -5559,7 +5611,7 @@ function initMapaAnuncio(latInicial, lngInicial){
     const lat = temInicial ? latInicial : -25.5163; // fallback: região de origem da Zoons
     const lng = temInicial ? lngInicial : -49.2061;
 
-    anuncioMapaInstance = L.map('anMapaImovel', { zoomControl: true }).setView([lat, lng], temInicial ? 16 : 12);
+    anuncioMapaInstance = L.map('anMapaImovel', { zoomControl: true, scrollWheelZoom: false, minZoom: 5 }).setView([lat, lng], temInicial ? 16 : 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '© OpenStreetMap',
         maxZoom: 19
@@ -5713,13 +5765,16 @@ async function salvarAnuncio(e, empresaId, categoria, anuncioId){
     }
     if(ehServico(categoria)) servicoColetar(categoria, dados);
     if(categoria === 'Automóveis'){
+        const ehMoto = document.getElementById('anTipoVeic').value === 'Moto';
+        dados.tipo_veiculo = ehMoto ? 'Moto' : 'Carro';
+        dados.cilindrada = ehMoto ? (Number(document.getElementById('anCilindrada').value) || null) : null;
         dados.marca = document.getElementById('anMarca').value;
         dados.modelo = document.getElementById('anModelo').value;
         dados.ano_fab = Number(document.getElementById('anAnoFab').value) || null;
         dados.ano_modelo = Number(document.getElementById('anAnoModelo').value) || null;
         dados.km = Number(document.getElementById('anKm').value) || null;
         dados.combustivel = document.getElementById('anCombustivel').value;
-        dados.cambio = document.getElementById('anCambio').value;
+        dados.cambio = ehMoto ? null : document.getElementById('anCambio').value;
         dados.carroceria = document.getElementById('anCarroceria').value;
         dados.cor = document.getElementById('anCor').value.trim();
         const placaEl = document.getElementById('anPlacaFinal');
@@ -5844,7 +5899,8 @@ function filtrosAnunciosHTML(pref, minimo){
     } else if(cat === 'Informática'){
         extra = sel('TipoInfo', 'Tipo', unicos('tipo_info')) + sel('Item', 'Item', unicos('item')) + sel('Condicao', 'Condição', unicos('condicao'));
     } else if(cat === 'Automóveis'){
-        extra = sel('Marca', 'Marca', unicos('marca')) + sel('Combustivel', 'Combustível', unicos('combustivel')) + sel('Cambio', 'Câmbio', unicos('cambio'));
+        const tiposVeic = [...new Set(lista.map(x => x.a.tipo_veiculo || 'Carro'))];
+        extra = (tiposVeic.length > 1 ? sel('TipoVeic', 'Carro/Moto', tiposVeic) : '') + sel('Marca', 'Marca', unicos('marca')) + sel('Combustivel', 'Combustível', unicos('combustivel')) + sel('Cambio', 'Câmbio', unicos('cambio'));
     }
     const ordens = cat === 'Automóveis'
         ? '<option value="">Ordenar</option><option value="preco_asc">Menor preço</option><option value="preco_desc">Maior preço</option><option value="km_asc">Menor km</option><option value="ano_desc">Mais novo</option>'
@@ -5877,6 +5933,7 @@ function aplicarFiltrosAnuncios(pref){
         if(v('Condicao') && a.condicao !== v('Condicao')) return false;
         if(v('Item') && a.item !== v('Item') && !(Array.isArray(a.servicos) && a.servicos.indexOf(v('Item')) >= 0)) return false;
         if(v('Garantia') && a.garantia !== v('Garantia')) return false;
+        if(v('TipoVeic') && (a.tipo_veiculo || 'Carro') !== v('TipoVeic')) return false;
         if(v('Marca') && a.marca !== v('Marca')) return false;
         if(v('Combustivel') && a.combustivel !== v('Combustivel')) return false;
         if(v('Cambio') && a.cambio !== v('Cambio')) return false;
@@ -6041,7 +6098,7 @@ function renderAnuncioCard(a, anuncioId, empresa, mostrarEmpresa){
         ? `${a.ano_fab || '—'}/${a.ano_modelo || a.ano_fab || '—'}`
         : '';
     const metaAutomovel = isAutomovelCard
-        ? [anoTxt, typeof a.km === 'number' ? a.km.toLocaleString('pt-BR') + ' km' : '', a.combustivel || '', a.cambio || ''].filter(Boolean).join(' · ')
+        ? [anoTxt, typeof a.km === 'number' ? a.km.toLocaleString('pt-BR') + ' km' : '', (a.tipo_veiculo === 'Moto' && a.cilindrada) ? a.cilindrada + ' cc' : '', a.combustivel || '', a.cambio || ''].filter(Boolean).join(' · ')
         : '';
     const metaAutomovel2 = isAutomovelCard
         ? [a.carroceria || '', a.cor || '', a.cidade_veiculo || '', (a.placa_final !== null && a.placa_final !== undefined && a.placa_final !== '') ? 'Placa final ' + a.placa_final : ''].filter(Boolean).join(' · ')
@@ -6135,13 +6192,15 @@ function renderDetalheAnuncioModal(a){
     const isAuto = a.categoria === 'Automóveis';
     const linhasFicha = [];
     if(isAuto){
+        if(a.tipo_veiculo === 'Moto') linhasFicha.push(['Tipo de veículo', 'Moto']);
         if(a.marca) linhasFicha.push(['Marca', a.marca]);
         if(a.modelo) linhasFicha.push(['Modelo', a.modelo]);
         if(a.ano_fab || a.ano_modelo) linhasFicha.push(['Ano', `${a.ano_fab || '—'}/${a.ano_modelo || a.ano_fab || '—'}`]);
         if(typeof a.km === 'number') linhasFicha.push(['Quilometragem', a.km.toLocaleString('pt-BR') + ' km']);
+        if(a.tipo_veiculo === 'Moto' && a.cilindrada) linhasFicha.push(['Cilindrada', a.cilindrada + ' cc']);
         if(a.combustivel) linhasFicha.push(['Combustível', a.combustivel]);
         if(a.cambio) linhasFicha.push(['Câmbio', a.cambio]);
-        if(a.carroceria) linhasFicha.push(['Carroceria', a.carroceria]);
+        if(a.carroceria) linhasFicha.push([a.tipo_veiculo === 'Moto' ? 'Tipo de moto' : 'Carroceria', a.carroceria]);
         if(a.cor) linhasFicha.push(['Cor', a.cor]);
         if(a.placa_final !== null && a.placa_final !== undefined && a.placa_final !== '') linhasFicha.push(['Final da placa', a.placa_final]);
         if(a.cidade_veiculo) linhasFicha.push(['Cidade', a.cidade_veiculo]);
